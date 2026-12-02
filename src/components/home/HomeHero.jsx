@@ -121,20 +121,26 @@ export default function HomeHero() {
 
             <motion.div
               variants={item}
-              className="mt-8 flex flex-col justify-center gap-3 min-[420px]:flex-row"
+              className="mt-8 flex flex-col flex-wrap justify-center gap-3 min-[420px]:flex-row"
             >
-              <a
-                href={whatsapp.href}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/admissions"
                 className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#faf8f2] px-7 py-3 text-sm font-bold text-[#184036] shadow-[0_14px_30px_-12px_rgba(242,182,50,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#184036] hover:text-[#faf8f2]"
               >
-                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                 Apply Now
                 <LuArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
+              </Link>
+              <a
+                href={whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-7 py-3 text-sm font-bold text-[#0B3B22] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2FE073]"
+              >
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                Chat on WhatsApp
               </a>
               <Link
                 to="/contact"

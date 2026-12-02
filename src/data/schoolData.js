@@ -190,6 +190,41 @@ export const schoolApp = {
 };
 
 /* ------------------------------------------------------------------ */
+/*  Online admission form (Google Form)                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Online admission application – a Google Form shown on the /admissions page.
+ * 👉 To change the form, paste the new links here:
+ *    shareUrl – the short "Send" link (forms.gle/…)
+ *    embedUrl – the long docs.google.com/forms/…/viewform link + "?embedded=true"
+ *    height   – height of the form frame in px (increase if your form has many questions)
+ * Responses arrive in the Google Form's "Responses" tab / linked Google Sheet.
+ */
+export const admissionForm = {
+  shareUrl: "https://forms.gle/YwsHn6nTFdAxRmNq6",
+  embedUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLSf6I7uTeiAVagnAqgHmTaSZ91q3WQnIc1MStNp0U9XeHXIemA/viewform?embedded=true",
+  height: 1600,
+  page: "/admissions",
+  /** "How it works" steps shown beside the form – edit freely. */
+  steps: [
+    {
+      title: "Fill the online form",
+      text: "Enter your child's and parent's details and submit the form.",
+    },
+    {
+      title: "We get in touch",
+      text: "Our admissions team reviews your application and contacts you.",
+    },
+    {
+      title: "Visit the campus",
+      text: "Meet our team, see the campus and complete the admission.",
+    },
+  ],
+};
+
+/* ------------------------------------------------------------------ */
 /*  Navigation                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -260,7 +295,7 @@ export const exploreCards = [
     description:
       "Applications are open for the upcoming session with limited seats available.",
     linkLabel: "Apply Now",
-    link: { kind: "external", href: whatsapp.href },
+    link: { kind: "route", to: "/admissions" },
     icon: LuStar,
   },
   {
@@ -595,7 +630,8 @@ export const admissionsCta = {
   heading: `Admissions Open ${school.admissionYear} – Nursery to 7th Class`,
   description:
     "Speak with our admissions team for seat availability, hostel details, transportation, and the application process.",
-  primary: "Apply on WhatsApp",
+  primary: "Apply Online",
+  whatsapp: "Chat on WhatsApp",
   secondary: "View Contact Details",
 };
 
@@ -847,12 +883,10 @@ export const botTopics = [
       "ukg",
       "grade",
     ],
-    answer: `Admissions are open for the ${school.admissionYear} session, from Nursery to 7th Class (Nursery, LKG / UKG and Classes I – VII). Seats are limited — our admissions team on WhatsApp (${whatsapp.label}) can share seat availability and the application process.`,
+    answer: `Admissions are open for the ${school.admissionYear} session, from Nursery to 7th Class (Nursery, LKG / UKG and Classes I – VII). You can apply online through our admission form, and our admissions team on WhatsApp (${whatsapp.label}) can share seat availability and answer your questions.`,
     action: {
-      label: "Apply on WhatsApp",
-      href: whatsapp.withMessage(
-        `Hello, I would like to enquire about admissions for ${school.admissionYear}.`,
-      ),
+      label: "Apply Online",
+      href: "/admissions",
     },
   },
   {

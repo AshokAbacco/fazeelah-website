@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { LuArrowRight, LuPhone } from "react-icons/lu";
+import { LuArrowRight, LuClipboardList, LuPhone } from "react-icons/lu";
 import { FaWhatsapp } from "react-icons/fa";
 import { images } from "../assets/images.js";
 import { admissionsCta, phones, school, whatsapp } from "../data/schoolData.js";
@@ -41,30 +41,42 @@ export default function AdmissionCTA({ background = "white" }) {
               {admissionsCta.description}
             </p>
             <div className="mt-9 flex flex-col gap-3 min-[420px]:flex-row">
-              <a
-                href={whatsapp.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-accent"
-              >
-                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
-                {admissionsCta.primary}
-              </a>
-              <Link to="/contact" className="btn-ghost-light group">
-                {admissionsCta.secondary}
+              <Link to="/admissions" className="btn-accent group">
+                <LuClipboardList className="h-4 w-4" aria-hidden="true" />
+                {admissionsCta.primary || "Apply Online"}
                 <LuArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
+              <a
+                href={whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn border border-[#25D366]/60 text-white hover:bg-[#25D366] hover:text-[#0B3B22]"
+              >
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
+                {admissionsCta.whatsapp || "Chat on WhatsApp"}
+              </a>
             </div>
-            <a
-              href={phones[0].href}
-              className="mt-8 inline-flex items-center gap-3 text-sm text-ivory/65 hover:text-ivory"
-            >
-              <LuPhone className="h-4 w-4 text-clay-light" aria-hidden="true" />{" "}
-              Or call {phones[0].label}
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ivory/65">
+              <a
+                href={phones[0].href}
+                className="inline-flex items-center gap-2 hover:text-ivory"
+              >
+                <LuPhone
+                  className="h-4 w-4 text-clay-light"
+                  aria-hidden="true"
+                />{" "}
+                Call {phones[0].label}
+              </a>
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-ivory hover:underline"
+              >
+                {admissionsCta.secondary}
+              </Link>
+            </div>
           </div>
 
           <div className="relative min-h-[280px] overflow-hidden sm:min-h-[380px]">

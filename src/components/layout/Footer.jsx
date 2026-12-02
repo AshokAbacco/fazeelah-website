@@ -183,6 +183,18 @@ export default function Footer() {
             ))}
             <li>
               <Link
+                to="/admissions"
+                className="group inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-clay-light transition-colors hover:text-ivory"
+              >
+                Apply for Admission
+                <LuArrowUpRight
+                  className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/privacy"
                 className="group inline-flex items-center gap-1.5 text-[0.95rem] text-ivory/75 transition-colors hover:text-ivory"
               >

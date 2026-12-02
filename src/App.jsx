@@ -11,6 +11,7 @@ const Contact = lazy(() => import("./pages/Contact.jsx"));
 const GalleryPage = lazy(() => import("./pages/Gallerypage.jsx"));
 const Privacy = lazy(() => import("./pages/Privacy.jsx"));
 const TestimonialsPage = lazy(() => import("./pages/Testimonials.jsx"));
+const Admissions = lazy(() => import("./pages/Admissions.jsx"));
 const NotFound = lazy(() => import("./pages/NotFound.jsx"));
 
 function PageFallback() {
@@ -73,6 +74,15 @@ export default function App() {
               </Suspense>
             }
           />
+          <Route
+            path="admissions"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <Admissions />
+              </Suspense>
+            }
+          />
+          <Route path="apply" element={<Navigate to="/admissions" replace />} />
           <Route
             path="contact"
             element={

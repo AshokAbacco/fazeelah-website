@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   LuMenu,
@@ -168,15 +168,13 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href={whatsapp.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/admissions"
               className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-clay px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-clay lg:px-3 lg:text-[0.68rem] lg:tracking-[0.08em] xl:px-4 xl:text-xs xl:tracking-[0.12em] transition-colors hover:bg-clay hover:text-white sm:inline-flex"
             >
               Admissions Open
               <LuArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </Link>
             <button
               ref={menuBtnRef}
               type="button"
@@ -275,13 +273,17 @@ export default function Navbar() {
                       </motion.li>
                     ))}
                   </motion.ul>
+                  <Link to="/admissions" className="btn-primary mt-8 w-full">
+                    Apply for Admission {school.admissionYearShort}
+                  </Link>
                   <a
                     href={whatsapp.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary mt-8 w-full"
+                    className="btn mt-3 w-full border border-[#25D366]/50 bg-white text-[#128C4B] hover:bg-[#25D366] hover:text-white"
                   >
-                    Admissions Open {school.admissionYearShort}
+                    <FaWhatsapp className="h-4 w-4" aria-hidden="true" /> Chat
+                    on WhatsApp
                   </a>
                 </nav>
                 <div className="space-y-3 bg-sage px-6 py-6 text-sm">
