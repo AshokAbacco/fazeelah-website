@@ -513,30 +513,109 @@ export const gallery = {
   description: "Real views from Fazeelah School facilities and campus life.",
   /**
    * Gallery tabs. "All" and "Videos" are built-in tabs.
-   * A tab only appears when it has at least one photo/video.
+   * A tab only appears when it has at least one photo/video, so unused tabs stay hidden.
+   *
+   * 👉 Cloudinary tags work AUTOMATICALLY from the tab name. For the tab
+   *    "Sports Day" any of these tags will load:  Sports Day · sports day · sports-day · sports_day · sportsday
+   *    To add a new tab: just add its name to this list and use that name as the tag in Cloudinary.
    */
   categories: [
     "All",
+    // Campus & facilities
     "Campus",
-    "Academics",
-    "Sports",
-    "Events",
+    "Classrooms",
+    "Library",
+    "Science Lab",
+    "Computer Lab",
     "Hostel & Dining",
     "Transport",
+    // Learning
+    "Academics",
+    "Classroom Activities",
+    "Smart Class",
+    "Educational Visit",
+    "Field Trip",
+    "Science Exhibition",
+    "Workshops",
+    "Competitions",
+    "Quiz",
+    "Spelling Bee",
+    "Art & Craft",
+    "Drawing",
+    "Reading",
+    "Exams",
+    "Results",
+    // Sports & wellbeing
+    "Sports",
+    "Sports Day",
+    "Yoga",
+    "Health Awareness",
+    "Medical Camp",
+    "Fitness",
+    // Events & celebrations
+    "Events",
+    "Annual Day",
+    "Independence Day",
+    "Republic Day",
+    "Children's Day",
+    "Teachers' Day",
+    "Gandhi Jayanti",
+    "Festivals",
+    "Eid Celebration",
+    "Cultural Programs",
+    "Assembly",
+    "Graduation Day",
+    "Prize Distribution",
+    "Parent Teacher Meeting",
+    "Orientation",
+    "Admissions",
+    "Awareness Programs",
+    "Environment Day",
+    "Plantation Drive",
     "Videos",
   ],
   /**
-   * Cloudinary tags → gallery tab (GALLERY page only).
-   * The admin adds one of these tags (small letters) when uploading.
-   * ⚠️ Without this list the website does not load anything from Cloudinary.
+   * EXTRA tag spellings for a tab (optional). The tab name itself always works
+   * (see above) – only add tags here that differ from the tab name.
+   * ⚠️ Cloudinary tags are case-sensitive; the automatic spellings cover the usual ones.
    */
   cloudTags: {
-    Campus: "campus",
-    Academics: "academics",
-    Sports: "sports",
-    Events: "events",
-    "Hostel & Dining": "hostel",
-    Transport: "transport",
+    "Hostel & Dining": ["hostel", "dining", "food", "Hostel", "Dining"],
+    Classrooms: ["classroom", "Classroom"],
+    "Science Lab": ["lab", "Lab", "laboratory"],
+    "Educational Visit": [
+      "educational visits",
+      "Educational Visits",
+      "excursion",
+      "Excursion",
+    ],
+    "Field Trip": ["field trips", "Field Trips"],
+    Festivals: ["festival", "Festival"],
+    Workshops: ["workshop", "Workshop"],
+    Competitions: ["competition", "Competition"],
+    "Art & Craft": ["art", "Art", "craft", "art-and-craft", "Art and Craft"],
+    "Teachers' Day": [
+      "teachers day",
+      "Teachers Day",
+      "teacher's day",
+      "Teacher's Day",
+    ],
+    "Children's Day": [
+      "childrens day",
+      "Childrens Day",
+      "children day",
+      "Children Day",
+    ],
+    "Eid Celebration": ["eid", "Eid"],
+    "Cultural Programs": [
+      "cultural",
+      "Cultural",
+      "cultural programme",
+      "Cultural Programme",
+    ],
+    "Parent Teacher Meeting": ["ptm", "PTM"],
+    "Graduation Day": ["graduation", "Graduation"],
+    "Awareness Programs": ["awareness", "Awareness"],
   },
   /**
    * YouTube videos (free, unlimited — best for longer videos). Example:

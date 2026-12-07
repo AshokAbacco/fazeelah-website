@@ -51,19 +51,94 @@ function youtubeItems() {
     .filter(Boolean);
 }
 
+/**
+ * Usual spellings of a tab name, e.g. "Sports Day" →
+ * "Sports Day", "sports day", "sports-day".
+ */
+const slug = (label) =>
+  label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+function autoTags(label) {
+  return [label, label.toLowerCase(), slug(label)];
+}
+
+/**
+ * [category, tag, withVideos] entries: automatic spellings of every tab + extra tags from cloudTags.
+ * Videos are looked up only for the simple tag (e.g. "sports-day") and the extra tags,
+ * which keeps the number of requests low.
+ */
+function tagEntries() {
+  const byCategory = new Map();
+  const add = (category, tag, video) => {
+    if (!tag) return;
+    if (!byCategory.has(category)) byCategory.set(category, new Map());
+    const m = byCategory.get(category);
+    m.set(tag, m.get(tag) || video);
+  };
+  for (const c of gallery.categories || []) {
+    if (c === "All" || c === "Videos") continue;
+    autoTags(c).forEach((t) => add(c, t, t === slug(c)));
+  }
+  for (const [c, tags] of Object.entries(gallery.cloudTags || {})) {
+    (Array.isArray(tags) ? tags : [tags]).forEach((t) => add(c, t, true));
+  }
+  // A tag belongs to the first tab that claims it
+  const seen = new Set();
+  const out = [];
+  for (const [c, tags] of byCategory) {
+    for (const [t, video] of tags) {
+      if (seen.has(t)) continue;
+      seen.add(t);
+      out.push([c, t, video]);
+    }
+  }
+  return out;
+}
+
+/** Runs async jobs with at most `limit` at a time. */
+async function runLimited(jobs, limit = 12) {
+  const results = new Array(jobs.length);
+  let next = 0;
+  async function worker() {
+    while (next < jobs.length) {
+      const i = next++;
+      results[i] = await jobs[i]();
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(limit, jobs.length) }, worker),
+  );
+  return results;
+}
+
+const CACHE_KEY = "fz-gallery-cloud-v2";
+const CACHE_MS = 10 * 60 * 1000; // re-check Cloudinary every 10 minutes per visitor
+
 async function cloudItems(signal) {
   if (!cloudinaryEnabled) return [];
-  const entries = Object.entries(gallery.cloudTags || {});
-  const lists = await Promise.all(
-    entries.flatMap(([category, tag]) => [
+  try {
+    const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+    if (cached && Date.now() - cached.t < CACHE_MS) return cached.items;
+  } catch {
+    /* storage unavailable */
+  }
+  const jobs = [];
+  for (const [category, tag, withVideos] of tagEntries()) {
+    jobs.push(() =>
       fetchTagList("image", tag, signal).then((r) =>
         r.map((x) => ({ ...x, _type: "image", _category: category })),
       ),
-      fetchTagList("video", tag, signal).then((r) =>
-        r.map((x) => ({ ...x, _type: "video", _category: category })),
-      ),
-    ]),
-  );
+    );
+    if (withVideos)
+      jobs.push(() =>
+        fetchTagList("video", tag, signal).then((r) =>
+          r.map((x) => ({ ...x, _type: "video", _category: category })),
+        ),
+      );
+  }
+  const lists = await runLimited(jobs);
   const seen = new Set();
   const out = [];
   for (const r of lists.flat()) {
@@ -104,6 +179,14 @@ async function cloudItems(signal) {
         createdAt,
       });
     }
+  }
+  try {
+    sessionStorage.setItem(
+      CACHE_KEY,
+      JSON.stringify({ t: Date.now(), items: out }),
+    );
+  } catch {
+    /* ignore */
   }
   return out;
 }
