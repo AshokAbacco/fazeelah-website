@@ -2,9 +2,9 @@
  * Central registry of the school's supplied photography.
  * All images are the actual Fazeelah assets, optimised to WebP.
  */
-import schoolFront from './campus/school-front.webp';
-import schoolSide from './campus/school-side.webp';
-import schoolAerial from './campus/school-aerial.webp';
+import schoolFront from './campus/school-front2.png';
+import schoolSide from './campus/school-side.png';
+import schoolAerial from './campus/school-aerial.png';
 import studentsCampus from './campus/students-campus.webp';
 import schoolBus from './facilities/school-bus.png';
 import diningHall from './facilities/dining-hall.webp';
